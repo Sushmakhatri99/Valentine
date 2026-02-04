@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine Card 💖</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: radial-gradient(circle at top, #f769cd, #aa3838);
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  color: white;
+  transition: background 1.5s ease;
+}
+
+/* AFTER YES */
+body.yes-mode {
+  background: radial-gradient(circle at top, #800b4b, #430355);
+}
+
+/* Question */
+#question {
+  font-size: 2.5rem;
+  text-align: center;
+  margin-bottom: 40px;
+  z-index: 20;
+  text-shadow: 0 0 30px hotpink;
+  font-style: italic;
+}
+
+/* Buttons */
+#buttons {
+  z-index: 20;
+}
+
+button {
+  padding: 15px 35px;
+  font-size: 1.2rem;
+  margin: 10px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+#yes {
+  background: #f164cb;
+  color: white;
+}
+#yes:hover {
+  background: #ff4d6d;
+}
+
+#no {
+  background: #3d0404;
+  color: white;
+  position: absolute;
+}
+
+/* Message */
+#message {
+  display: none;
+  font-size: 2.2rem;
+  text-align: center;
+  max-width: 600px;
+  z-index: 25;
+  animation: fadeIn 2s ease;
+  text-shadow: 0 0 40px rgb(54, 3, 48);
+  font-style: italic;
+}
+
+@keyframes fadeIn {
+  from {opacity: 0; transform: scale(0.8);}
+  to {opacity: 1; transform: scale(1);}
+}
+
+/* Fireworks canvas */
+canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+</style>
+</head>
+
+<body>
+
+<h1 id="question">Will you be my Valentine ? <br>
+Mr. Dipesh Adhikari<br>
+</h1>
+
+<div id="buttons">
+  <button id="yes">Yes 💘</button>
+  <button id="no">No 😈</button>
+</div>
+
+<div id="message">
+  ✨😌🎉 Congratulations 😌🎉✨<br><br>
+  No free trial 🚫🆓,<br>
+  No cancellation 😜❌,<br>
+  Now, You have a lifetime subscription ♾️💍to handle me 🤭💖,<br>
+  love me 🫶❤️,and choose me every single day 🥰✨💕<br>
+</div>
+
+<canvas id="fireworks"></canvas>
+
+<script>
+/* NO button runs */
+const noBtn = document.getElementById("no");
+noBtn.addEventListener("mouseover", () => {
+  noBtn.style.left = Math.random() * window.innerWidth + "px";
+  noBtn.style.top = Math.random() * window.innerHeight + "px";
+});
+
+/* YES button */
+document.getElementById("yes").addEventListener("click", () => {
+  document.body.classList.add("yes-mode");
+  document.getElementById("question").style.display = "none";
+  document.getElementById("buttons").style.display = "none";
+  document.getElementById("message").style.display = "block";
+  startFireworks();
+});
+
+/* FIREWORKS */
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particles = [];
+
+function createFirework() {
+  let x = Math.random() * canvas.width;
+  let y = Math.random() * canvas.height / 2;
+
+  for (let i = 0; i < 80; i++) {
+    particles.push({
+      x, y,
+      vx: (Math.random() - 0.5) * 6,
+      vy: (Math.random() - 0.5) * 6,
+      alpha: 1,
+      color: `hsl(${Math.random()*360},100%,60%)`
+    });
+  }
+}
+
+function startFireworks() {
+  setInterval(createFirework, 700);
+
+  function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    particles.forEach((p, i) => {
+      ctx.globalAlpha = p.alpha;
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 3, 0, Math.PI * 2);
+      ctx.fill();
+
+      p.x += p.vx;
+      p.y += p.vy;
+      p.alpha -= 0.015;
+
+      if (p.alpha <= 0) particles.splice(i, 1);
+    });
+
+    requestAnimationFrame(animate);
+  }
+  animate();
+}
+
+window.addEventListener("resize", () => {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+});
+</script>
+
+</body>
+</html>
